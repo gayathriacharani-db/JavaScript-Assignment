@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Selectors Demo</title>
+    <style>
+        /* 1. Universal Selector */
+        * {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 2. Element Selector */
+        h1 {
+            color: rgb(35, 35, 193);
+        }
+
+        /* 3. Class Selector */
+        .highlight {
+            background-color: yellow;
+        }
+
+        /* 4. ID Selector */
+        #mainHeader {
+            background-color: black;
+            color: white;
+            padding: 10px;
+        }
+
+        /* 5. Group Selector */
+        h2, p {
+            margin-left: 20px;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            color: green;
+        }
+
+        /* 7. Child Selector */
+        div > span {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h3 + p {
+            color: purple;
+        }
+
+        /* 9. General Sibling Selector */
+        h3 ~ ul {
+            border: 2px solid orange;
+        }
+
+      
+    </style>
+</head>
+<body>
+
+    <h1 id="mainHeader">CSS Selectors Practice</h1>
+
+    <h2>Class Selector</h2>
+    <p class="highlight">This paragraph uses a class selector.</p>
+
+    <h2>Descendant & Child Selector</h2>
+    <div>
+        <p>This paragraph is inside a div (descendant).</p>
+        <span>This span is a direct child of div.</span>
+    </div>
+
+    <h2>Sibling Selectors</h2>
+    <h3>Heading 3</h3>
+    <p>This paragraph is adjacent to h3.</p>
+    <ul>
+        <li>Item One</li>
+        <li>Item Two (nth-child)</li>
+        <li>Item Three</li>
+    </ul>
+
+</body>
+</html>

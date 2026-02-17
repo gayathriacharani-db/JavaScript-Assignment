@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Practice 2</title>
+</head>
+<body>
+
+<script>
+// ================= PRIMITIVE DATA TYPES =================
+
+// Number
+let marks = 85;
+let temperature = 36.6;
+console.log("Number:", marks, temperature);
+
+// String
+let city = "Chennai";
+let greeting = "Hello World";
+console.log("String:", city, greeting);
+
+// Boolean
+let isLoggedIn = true;
+let hasPermission = false;
+console.log("Boolean:", isLoggedIn, hasPermission);
+
+// Undefined
+let futureValue;
+console.log("Undefined:", futureValue);
+
+// Null
+let emptyValue = null;
+console.log("Null:", emptyValue);
+
+// BigInt (⚠ Works only in modern browsers)
+let hugeNumber = 98765432123456789n;
+console.log("BigInt:", hugeNumber);
+
+// Symbol
+let uniqueKey = Symbol("userID");
+console.log("Symbol:", uniqueKey);
+
+
+
+// ================= TYPE CASTING =================
+
+// Implicit
+console.log("Implicit ('20' - 5):", "20" - 5);
+console.log("Implicit (true + 1):", true + 1);
+
+// Explicit
+let strNum = "150";
+let numVal = Number(strNum);
+console.log("String to Number:", numVal);
+
+let numToStr = String(300);
+console.log("Number to String:", numToStr);
+
+let boolVal = Boolean(1);
+console.log("Number to Boolean:", boolVal);
+
+
+
+// ================= OPERATORS =================
+
+// Arithmetic
+let m = 12;
+let n = 4;
+console.log("Addition:", m + n);
+console.log("Subtraction:", m - n);
+console.log("Multiplication:", m * n);
+console.log("Division:", m / n);
+console.log("Modulus:", m % n);
+
+// Assignment
+let score = 20;
+score *= 2;
+console.log("After *= :", score);
+
+// Unary
+let z = 7;
+console.log("Unary minus:", -z);
+console.log("Increment:", ++z);
+console.log("Decrement:", --z);
+
+// Comparison
+console.log("Equal (==):", 10 == "10");
+console.log("Strict Equal (===):", 10 === "10");
+console.log("Not Equal (!=):", 5 != "5");
+console.log("Greater Than:", 8 > 3);
+
+// Logical
+let r = true;
+let s = false;
+console.log("AND (&&):", r && s);
+console.log("OR (||):", r || s);
+console.log("NOT (!):", !r);
+
+// Ternary
+let age = 18;
+let status = (age >= 18) ? "Adult" : "Minor";
+console.log("Ternary:", status);
+
+// Exponentiation
+console.log("Power (3 ** 2):", 3 ** 2);
+
+</script>
+
+</body>
+</html>

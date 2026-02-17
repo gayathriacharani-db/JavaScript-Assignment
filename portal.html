@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Institute Admin Panel</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      scroll-behavior: smooth;
+      background-color: #f8f9fa;
+    }
+    .module-section {
+      padding: 60px 20px;
+      border-bottom: 1px solid #ddd;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🔷 Navbar -->
+<nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Admin Dashboard</a>
+  </div>
+</nav>
+
+<!-- 🔷 Dashboard Overview -->
+<div class="container my-5">
+  <h2 class="text-center mb-4">Admin Control Panel</h2>
+  <div class="row g-4">
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow card-hover" onclick="goToSection('users')">
+        <div class="card-body text-center">
+          <h5 class="card-title">User Management</h5>
+          <p class="card-text">Students & Trainers</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow card-hover" onclick="goToSection('courses')">
+        <div class="card-body text-center">
+          <h5 class="card-title">Courses & Batches</h5>
+          <p class="card-text">Academic Operations</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow card-hover" onclick="goToSection('payments')">
+        <div class="card-body text-center">
+          <h5 class="card-title">Payment Management</h5>
+          <p class="card-text">Fees & Transactions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow card-hover" onclick="goToSection('reports')">
+        <div class="card-body text-center">
+          <h5 class="card-title">Reports & Monitoring</h5>
+          <p class="card-text">Analytics & Logs</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🔹 USER MANAGEMENT -->
+<section id="users" class="module-section bg-white">
+  <div class="container">
+    <h3>User Management</h3>
+    <ul>
+      <li>Create, edit, suspend or delete students & trainers</li>
+      <li>Bulk import/export users (CSV/Excel)</li>
+      <li>Assign roles & permissions</li>
+      <li>Trainer: qualifications, availability, assigned courses</li>
+      <li>Student: enrollments, attendance, fee status</li>
+      <li>Password reset, 2FA, email/SMS verification</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 🔹 COURSE & BATCH MANAGEMENT -->
+<section id="courses" class="module-section bg-light">
+  <div class="container">
+    <h3>Course & Batch Management</h3>
+    <ul>
+      <li>Create/edit courses with syllabus, duration, fees</li>
+      <li>Categorize courses (IT, Language, Exams, etc.)</li>
+      <li>Create batches with schedule & trainer assignment</li>
+      <li>Room/venue allocation</li>
+      <li>Student enrollment & waiting list</li>
+      <li>Attendance & timetable management</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 🔹 PAYMENT MANAGEMENT -->
+<section id="payments" class="module-section bg-white">
+  <div class="container">
+    <h3>Payment Management</h3>
+    <ul>
+      <li>Define fee structures & installment plans</li>
+      <li>Record online & offline payments</li>
+      <li>Generate invoices & receipts</li>
+      <li>Track dues & send reminders</li>
+      <li>Refund workflow</li>
+      <li>Discounts, coupons & promotions</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 🔹 REPORTS & MONITORING -->
+<section id="reports" class="module-section bg-light">
+  <div class="container">
+    <h3>System Monitoring & Reports</h3>
+    <ul>
+      <li>Student enrollment & engagement reports</li>
+      <li>Trainer performance analytics</li>
+      <li>Fee collection & revenue reports</li>
+      <li>Batch occupancy & scheduling conflicts</li>
+      <li>Login activity logs & audit trails</li>
+      <li>Dashboard KPIs & custom report exports</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 🔷 Footer -->
+<footer class="bg-dark text-white text-center p-3">
+  © 2026 Institute Admin Panel
+</footer>
+
+<!-- 🔷 JavaScript -->
+<script>
+  function goToSection(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body { background-color: #f4f6f9; }
+        .card { border-radius: 12px; }
+        .sidebar {
+            height: 100vh;
+            background: #212529;
+            color: white;
+            padding: 20px;
+        }
+        .sidebar a {
+            color: #adb5bd;
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #0d6efd;
+            color: white;
+        }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+            <h4 class="text-white">Admin Panel</h4>
+            <a href="#" onclick="showSection(event,'dashboard')" class="active">Dashboard</a>
+            <a href="#" onclick="showSection(event,'users')">Users</a>
+            <a href="#" onclick="showSection(event,'courses')">Courses & Batches</a>
+            <a href="#" onclick="showSection(event,'payments')">Payments</a>
+            <a href="#" onclick="showSection(event,'reports')">Reports</a>
+            <a href="#" onclick="showSection(event,'logs')">System Logs</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4">
+
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="content-section active">
+                <h2 class="mb-4">Dashboard</h2>
+                <div class="row g-4">
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Total Students</h6><h4>320</h4></div></div>
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Active Batches</h6><h4>12</h4></div></div>
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Pending Fees</h6><h4>₹45,000</h4></div></div>
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Trainers</h6><h4>25</h4></div></div>
+                </div>
+            </div>
+
+            <!-- USERS -->
+            <div id="users" class="content-section">
+                <h2>User Management</h2>
+                <table class="table table-bordered">
+                    <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+                    <tr><td>Amit Sharma</td><td>Student</td><td>Active</td></tr>
+                    <tr><td>Priya Rao</td><td>Trainer</td><td>Active</td></tr>
+                    <tr><td>Rahul Verma</td><td>Student</td><td>Pending</td></tr>
+                </table>
+            </div>
+
+            <!-- COURSES -->
+            <div id="courses" class="content-section">
+                <h2>Course & Batch Management</h2>
+                <table class="table table-striped">
+                    <tr><th>Course</th><th>Batch</th><th>Trainer</th></tr>
+                    <tr><td>Python Full Stack</td><td>Jan 2026</td><td>Priya Rao</td></tr>
+                    <tr><td>Java Advanced</td><td>Feb 2026</td><td>Amit Singh</td></tr>
+                </table>
+            </div>
+
+            <!-- PAYMENTS -->
+            <div id="payments" class="content-section">
+                <h2>Payment Management</h2>
+                <table class="table table-striped">
+                    <tr><th>Student</th><th>Course</th><th>Amount</th><th>Status</th></tr>
+                    <tr><td>Amit Sharma</td><td>Python</td><td>₹15,000</td><td>Paid</td></tr>
+                    <tr><td>Rahul Verma</td><td>React</td><td>₹12,000</td><td>Pending</td></tr>
+                </table>
+            </div>
+
+            <!-- REPORTS -->
+            <div id="reports" class="content-section">
+                <h2 class="mb-4">System Monitoring & Reports</h2>
+
+                <div class="row g-4">
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Today's Collection</h6><h4>₹12,500</h4></div></div>
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>New Admissions</h6><h4>18</h4></div></div>
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Low Attendance Batches</h6><h4>3</h4></div></div>
+                    <div class="col-md-3"><div class="card shadow-sm p-3"><h6>Pending Dues</h6><h4>₹45,000</h4></div></div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <div class="card p-3 shadow-sm">
+                            <h5>Enrollment Trends</h5>
+                            <canvas id="enrollmentChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card p-3 shadow-sm">
+                            <h5>Revenue Breakdown</h5>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGS -->
+            <div id="logs" class="content-section">
+                <h2>System Logs</h2>
+                <ul>
+                    <li>Admin logged in</li>
+                    <li>Payment recorded for Amit Sharma</li>
+                    <li>New batch created: Python Jan 2026</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script>
+function showSection(event, sectionId) {
+    event.preventDefault();
+
+    document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+
+    document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+// Charts
+new Chart(document.getElementById('enrollmentChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Student Enrollments',
+            data: [40, 55, 60, 75, 90, 110],
+            borderWidth: 2,
+            fill: false
+        }]
+    }
+});
+
+new Chart(document.getElementById('revenueChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Python', 'Java', 'Full Stack', 'Data Science'],
+        datasets: [{
+            data: [50000, 40000, 90000, 60000],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
